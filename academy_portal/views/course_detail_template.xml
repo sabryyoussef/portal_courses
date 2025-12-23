@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="course_detail_template" name="Course Detail">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container py-5">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <!-- Course Header -->
+                            <div class="mb-4">
+                                <nav aria-label="breadcrumb">
+                                    <ol class="breadcrumb">
+                                        <li class="breadcrumb-item"><a href="/academy">Academy</a></li>
+                                        <li class="breadcrumb-item"><a href="/academy/courses">Courses</a></li>
+                                        <li class="breadcrumb-item active" aria-current="page" t-field="course.name">Course</li>
+                                    </ol>
+                                </nav>
+                                <h1 class="display-5 fw-bold mb-3" t-field="course.name">Course Name</h1>
+                                <div class="d-flex gap-2 mb-3">
+                                    <t t-if="course.level">
+                                        <span class="badge bg-primary"><span t-field="course.level"/></span>
+                                    </t>
+                                    <t t-if="course.duration">
+                                        <span class="badge bg-info text-dark">
+                                            <i class="fa fa-clock-o"></i> <span t-field="course.duration"/>
+                                        </span>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <!-- Course Image -->
+                            <t t-if="course.image_1920">
+                                <img t-att-src="image_data_uri(course.image_1920)" 
+                                     class="img-fluid rounded mb-4" 
+                                     t-att-alt="course.name"
+                                     style="width: 100%; max-height: 400px; object-fit: cover;"/>
+                            </t>
+
+                            <!-- Course Description -->
+                            <div class="mb-4">
+                                <h3 class="fw-bold mb-3">About This Course</h3>
+                                <div t-if="course.description" t-field="course.description" class="text-muted">
+                                    Course description goes here.
+                                </div>
+                                <p t-else="" class="text-muted">
+                                    No description available for this course.
+                                </p>
+                            </div>
+
+                            <!-- Instructor Section -->
+                            <t t-if="course.instructor_id">
+                                <div class="card mb-4">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Instructor</h4>
+                                        <div class="d-flex align-items-center">
+                                            <t t-if="course.instructor_id.image_128">
+                                                <img t-att-src="image_data_uri(course.instructor_id.image_128)" 
+                                                     class="rounded-circle me-3" 
+                                                     style="width: 60px; height: 60px; object-fit: cover;"
+                                                     t-att-alt="course.instructor_name"/>
+                                            </t>
+                                            <div>
+                                                <h5 class="mb-0" t-field="course.instructor_name">Instructor Name</h5>
+                                                <p class="text-muted mb-0" t-if="course.instructor_id.email">
+                                                    <i class="fa fa-envelope"></i> <span t-field="course.instructor_id.email"/>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="col-lg-4">
+                            <div class="card sticky-top" style="top: 20px;">
+                                <div class="card-body">
+                                    <h3 class="card-title text-center mb-4">
+                                        <t t-if="course.price > 0">
+                                            <span class="text-primary fw-bold">
+                                                <t t-esc="'%.2f' % course.price"/> <t t-esc="course.currency_id.symbol"/>
+                                            </span>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="text-success fw-bold">Free</span>
+                                        </t>
+                                    </h3>
+
+                                    <!-- Course Details -->
+                                    <ul class="list-unstyled mb-4">
+                                        <t t-if="course.start_date">
+                                            <li class="mb-2">
+                                                <i class="fa fa-calendar text-muted"></i>
+                                                <strong>Start Date:</strong> <span t-field="course.start_date" t-options='{"widget": "date"}'/>
+                                            </li>
+                                        </t>
+                                        <t t-if="course.end_date">
+                                            <li class="mb-2">
+                                                <i class="fa fa-calendar-check-o text-muted"></i>
+                                                <strong>End Date:</strong> <span t-field="course.end_date" t-options='{"widget": "date"}'/>
+                                            </li>
+                                        </t>
+                                        <t t-if="course.max_students > 0">
+                                            <li class="mb-2">
+                                                <i class="fa fa-users text-muted"></i>
+                                                <strong>Capacity:</strong> <span t-esc="course.max_students"/> students
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="fa fa-check-circle text-muted"></i>
+                                                <strong>Available:</strong> <span t-esc="course.max_students - course.enrolled_count"/> spots
+                                            </li>
+                                        </t>
+                                    </ul>
+
+                                    <!-- Enrollment Status -->
+                                    <t t-if="course.is_full">
+                                        <button class="btn btn-secondary w-100 mb-2" disabled="">
+                                            <i class="fa fa-times-circle"></i> Course Full
+                                        </button>
+                                    </t>
+                                    <t t-else="">
+                                        <a href="/contactus" class="btn btn-primary w-100 mb-2">
+                                            <i class="fa fa-graduation-cap"></i> Enroll Now
+                                        </a>
+                                    </t>
+                                    
+                                    <a href="/academy/courses" class="btn btn-outline-secondary w-100">
+                                        <i class="fa fa-arrow-left"></i> Back to Courses
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

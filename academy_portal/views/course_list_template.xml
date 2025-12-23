@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="course_list_template" name="Academy Courses">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container py-5">
+                    <div class="row mb-5">
+                        <div class="col-12 text-center">
+                            <h1 class="display-5 fw-bold">Training Programs</h1>
+                            <p class="lead text-muted">Browse our comprehensive list of accredited courses.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Dynamic Course Loop -->
+                        <t t-if="courses">
+                            <t t-foreach="courses" t-as="course">
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="card academy-card h-100">
+                                        <t t-if="course.image_512">
+                                            <img t-att-src="image_data_uri(course.image_512)" 
+                                                 class="card-img-top" 
+                                                 t-att-alt="course.name"
+                                                 style="height: 200px; object-fit: cover;"/>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="bg-secondary card-img-top d-flex align-items-center justify-content-center text-white" style="height: 200px;">
+                                                <i class="fa fa-graduation-cap fa-3x"></i>
+                                            </div>
+                                        </t>
+                                        <div class="card-body d-flex flex-column">
+                                            <h5 class="course-title" t-field="course.name">Course Title</h5>
+                                            <p class="card-text text-muted small" t-if="course.short_description" t-field="course.short_description">Description</p>
+                                            <div class="mb-2">
+                                                <t t-if="course.duration">
+                                                    <span class="badge bg-info text-dark">
+                                                        <i class="fa fa-clock-o"></i> <span t-field="course.duration"/>
+                                                    </span>
+                                                </t>
+                                                <t t-if="course.level">
+                                                    <span class="badge bg-secondary ms-1">
+                                                        <span t-field="course.level"/>
+                                                    </span>
+                                                </t>
+                                                <t t-if="course.instructor_name">
+                                                    <span class="badge bg-light text-dark ms-1">
+                                                        <i class="fa fa-user"></i> <span t-field="course.instructor_name"/>
+                                                    </span>
+                                                </t>
+                                            </div>
+                                            <div class="mt-auto pt-3">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <t t-if="course.price > 0">
+                                                        <span class="course-price text-primary fw-bold">
+                                                            <t t-esc="'%.2f' % course.price"/> <t t-esc="course.currency_id.symbol"/>
+                                                        </span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="course-price text-success fw-bold">Free</span>
+                                                    </t>
+                                                    <a t-attf-href="/academy/course/#{course.id}" class="btn btn-sm btn-primary">View Details</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <div class="col-12 text-center py-5">
+                                <h4 class="text-muted">No courses available</h4>
+                                <p>Please check back later for new training programs.</p>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

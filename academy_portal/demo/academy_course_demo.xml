@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Demo Instructor Partners -->
+        <record id="instructor_john_doe" model="res.partner">
+            <field name="name">Dr. John Smith</field>
+            <field name="email">john.smith@academy.example.com</field>
+            <field name="is_company" eval="False"/>
+            <field name="phone">+1-555-0101</field>
+        </record>
+
+        <record id="instructor_jane_brown" model="res.partner">
+            <field name="name">Prof. Sarah Johnson</field>
+            <field name="email">sarah.johnson@academy.example.com</field>
+            <field name="is_company" eval="False"/>
+            <field name="phone">+1-555-0102</field>
+        </record>
+
+        <record id="instructor_mike_wilson" model="res.partner">
+            <field name="name">Michael Williams</field>
+            <field name="email">michael.williams@academy.example.com</field>
+            <field name="is_company" eval="False"/>
+            <field name="phone">+1-555-0103</field>
+        </record>
+
+        <!-- Demo Courses -->
+        <record id="course_pmp_certification" model="academy.course">
+            <field name="name">PMP® Certification Training</field>
+            <field name="sequence">10</field>
+            <field name="short_description">Prepare for the Project Management Professional certification exam</field>
+            <field name="description">
+                This comprehensive PMP® Certification Training course is designed to help you pass the PMP exam on your first attempt. 
+                
+                The course covers all knowledge areas from the PMBOK® Guide and includes:
+                - 35 PDUs required for PMP exam eligibility
+                - Practice exams and quizzes
+                - Real-world project scenarios
+                - Expert instructor support
+                
+                Perfect for project managers looking to advance their careers with this globally recognized certification.
+            </field>
+            <field name="duration">6 weeks</field>
+            <field name="level">intermediate</field>
+            <field name="price">2500.00</field>
+            <field name="instructor_id" ref="instructor_john_doe"/>
+            <field name="max_students">30</field>
+            <field name="state">published</field>
+            <field name="website_published" eval="True"/>
+            <field name="start_date">2025-02-01</field>
+            <field name="end_date">2025-03-15</field>
+        </record>
+
+        <record id="course_leadership" model="academy.course">
+            <field name="name">Mastering Leadership Skills</field>
+            <field name="sequence">20</field>
+            <field name="short_description">Learn essential skills to lead high-performing teams</field>
+            <field name="description">
+                Become an effective leader with our comprehensive leadership development program.
+                
+                This course covers:
+                - Building and motivating teams
+                - Effective communication strategies
+                - Conflict resolution techniques
+                - Strategic thinking and decision making
+                - Change management
+                
+                Suitable for managers, team leads, and aspiring leaders.
+            </field>
+            <field name="duration">4 weeks</field>
+            <field name="level">intermediate</field>
+            <field name="price">3200.00</field>
+            <field name="instructor_id" ref="instructor_jane_brown"/>
+            <field name="max_students">25</field>
+            <field name="state">published</field>
+            <field name="website_published" eval="True"/>
+            <field name="start_date">2025-01-20</field>
+            <field name="end_date">2025-02-17</field>
+        </record>
+
+        <record id="course_data_science" model="academy.course">
+            <field name="name">Data Science Fundamentals</field>
+            <field name="sequence">30</field>
+            <field name="short_description">Introduction to Python, Pandas, and Machine Learning</field>
+            <field name="description">
+                Start your journey in data science with this hands-on course covering the fundamentals.
+                
+                Topics include:
+                - Python programming basics
+                - Data manipulation with Pandas and NumPy
+                - Data visualization with Matplotlib and Seaborn
+                - Introduction to Machine Learning algorithms
+                - Real-world data analysis projects
+                
+                No prior programming experience required - we start from the basics!
+            </field>
+            <field name="duration">8 weeks</field>
+            <field name="level">beginner</field>
+            <field name="price">4500.00</field>
+            <field name="instructor_id" ref="instructor_mike_wilson"/>
+            <field name="max_students">40</field>
+            <field name="state">published</field>
+            <field name="website_published" eval="True"/>
+            <field name="start_date">2025-01-25</field>
+            <field name="end_date">2025-03-20</field>
+        </record>
+
+        <record id="course_agile_scrum" model="academy.course">
+            <field name="name">Agile &amp; Scrum Master Certification</field>
+            <field name="sequence">40</field>
+            <field name="short_description">Master Agile methodologies and become a Certified Scrum Master</field>
+            <field name="description">
+                Learn to implement Agile and Scrum practices in your organization.
+                
+                Course highlights:
+                - Agile principles and values
+                - Scrum framework and ceremonies
+                - Sprint planning and execution
+                - Product backlog management
+                - Prepare for CSM certification
+                
+                Includes certification exam fee and study materials.
+            </field>
+            <field name="duration">3 weeks</field>
+            <field name="level">intermediate</field>
+            <field name="price">2800.00</field>
+            <field name="instructor_id" ref="instructor_john_doe"/>
+            <field name="max_students">35</field>
+            <field name="state">published</field>
+            <field name="website_published" eval="True"/>
+            <field name="start_date">2025-01-30</field>
+            <field name="end_date">2025-02-20</field>
+        </record>
+
+        <record id="course_digital_marketing" model="academy.course">
+            <field name="name">Digital Marketing Mastery</field>
+            <field name="sequence">50</field>
+            <field name="short_description">Comprehensive guide to modern digital marketing strategies</field>
+            <field name="description">
+                Transform your marketing skills with this comprehensive digital marketing course.
+                
+                You'll learn:
+                - SEO and content marketing
+                - Social media marketing strategies
+                - Email marketing campaigns
+                - Google Ads and PPC advertising
+                - Analytics and performance tracking
+                
+                Perfect for marketers, entrepreneurs, and business owners.
+            </field>
+            <field name="duration">5 weeks</field>
+            <field name="level">beginner</field>
+            <field name="price">1800.00</field>
+            <field name="instructor_id" ref="instructor_jane_brown"/>
+            <field name="max_students">50</field>
+            <field name="state">published</field>
+            <field name="website_published" eval="True"/>
+            <field name="start_date">2025-01-15</field>
+            <field name="end_date">2025-02-19</field>
+        </record>
+
+        <record id="course_cybersecurity" model="academy.course">
+            <field name="name">Cybersecurity Essentials</field>
+            <field name="sequence">60</field>
+            <field name="short_description">Learn to protect systems and data from cyber threats</field>
+            <field name="description">
+                Build a strong foundation in cybersecurity with this comprehensive course.
+                
+                Topics covered:
+                - Network security fundamentals
+                - Threat detection and response
+                - Encryption and cryptography
+                - Security best practices
+                - Incident response procedures
+                - Ethical hacking basics
+                
+                Suitable for IT professionals and security enthusiasts.
+            </field>
+            <field name="duration">6 weeks</field>
+            <field name="level">advanced</field>
+            <field name="price">3900.00</field>
+            <field name="instructor_id" ref="instructor_mike_wilson"/>
+            <field name="max_students">20</field>
+            <field name="state">published</field>
+            <field name="website_published" eval="True"/>
+            <field name="start_date">2025-02-10</field>
+            <field name="end_date">2025-03-24</field>
+        </record>
+
+        <record id="course_free_intro" model="academy.course">
+            <field name="name">Introduction to Professional Development</field>
+            <field name="sequence">5</field>
+            <field name="short_description">Free introductory course to kickstart your learning journey</field>
+            <field name="description">
+                Start your professional development journey with this free introductory course.
+                
+                Learn about:
+                - Career planning and goal setting
+                - Time management techniques
+                - Effective communication skills
+                - Building professional networks
+                
+                This is a great starting point before enrolling in our specialized courses!
+            </field>
+            <field name="duration">1 week</field>
+            <field name="level">beginner</field>
+            <field name="price">0.00</field>
+            <field name="instructor_id" ref="instructor_jane_brown"/>
+            <field name="max_students">0</field>
+            <field name="state">published</field>
+            <field name="website_published" eval="True"/>
+            <field name="start_date">2025-01-10</field>
+            <field name="end_date">2025-01-17</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="homepage_template" name="Academy Homepage">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <!-- HERO SECTION -->
+                <section class="academy-hero">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6">
+                                <h1 class="display-4 mb-4">Transform Your Career with World-Class Training Programs</h1>
+                                <p class="lead mb-5 text-muted">Join thousands of professionals advancing their careers with our accredited courses.</p>
+                                <div class="d-flex gap-3">
+                                    <a href="/academy/courses" class="btn btn-primary btn-lg">Find Your Perfect Course</a>
+                                    <a href="#" class="btn btn-outline-primary btn-lg">View Training Schedule</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <!-- Hero Carousel -->
+                                <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+                                    <div class="carousel-indicators">
+                                        <t t-set="slide_index" t-value="0"/>
+                                        <t t-foreach="courses[:3] if courses else []" t-as="course">
+                                            <button type="button" 
+                                                    t-att-data-bs-target="'#heroCarousel'" 
+                                                    t-att-data-bs-slide-to="slide_index"
+                                                    t-att-class="'active' if slide_index == 0 else ''"
+                                                    t-att-aria-current="'true' if slide_index == 0 else 'false'"
+                                                    t-att-aria-label="'Slide ' + str(slide_index + 1)"/>
+                                            <t t-set="slide_index" t-value="slide_index + 1"/>
+                                        </t>
+                                    </div>
+                                    <div class="carousel-inner rounded-4 shadow-lg">
+                                        <t t-set="is_first" t-value="True"/>
+                                        <t t-if="courses">
+                                            <t t-foreach="courses[:3]" t-as="course">
+                                                <div t-att-class="'carousel-item' + (' active' if is_first else '')">
+                                                    <t t-if="course.image_1920">
+                                                        <img t-att-src="image_data_uri(course.image_1920)" 
+                                                             class="d-block w-100 hero-carousel-img" 
+                                                             t-att-alt="course.name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <div class="hero-carousel-placeholder d-flex align-items-center justify-content-center">
+                                                            <i class="fa fa-graduation-cap fa-5x text-white opacity-50"/>
+                                                        </div>
+                                                    </t>
+                                                    <div class="carousel-caption d-none d-md-block">
+                                                        <h5 class="fw-bold" t-field="course.name">Course Name</h5>
+                                                        <p t-if="course.short_description" t-field="course.short_description">Description</p>
+                                                    </div>
+                                                </div>
+                                                <t t-set="is_first" t-value="False"/>
+                                            </t>
+                                        </t>
+                                        <t t-else="">
+                                            <div class="carousel-item active">
+                                                <div class="hero-carousel-placeholder d-flex align-items-center justify-content-center">
+                                                    <div class="text-center text-white">
+                                                        <i class="fa fa-graduation-cap fa-5x mb-3 opacity-50"/>
+                                                        <h4>Start Your Learning Journey</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                                        <span class="visually-hidden">Previous</span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"/>
+                                        <span class="visually-hidden">Next</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ACCREDITORS SECTION -->
+                <section class="academy-partners py-5 border-top bg-light">
+                    <div class="container">
+                        <div class="row justify-content-center align-items-center">
+                            <div class="col-12 text-center mb-4">
+                                <h5 class="text-uppercase text-muted fw-semibold letter-spacing-wide">Our Accreditors</h5>
+                            </div>
+                            <!-- Accreditor Logos -->
+                            <div class="col-lg-2 col-md-3 col-4 text-center mb-3">
+                                <img src="/academy_portal/static/src/img/logo-atd.svg" 
+                                     alt="ATD" 
+                                     class="partner-logo img-fluid"/>
+                            </div>
+                            <div class="col-lg-2 col-md-3 col-4 text-center mb-3">
+                                <img src="/academy_portal/static/src/img/logo-pmi.svg" 
+                                     alt="PMI" 
+                                     class="partner-logo img-fluid"/>
+                            </div>
+                            <div class="col-lg-2 col-md-3 col-4 text-center mb-3">
+                                <img src="/academy_portal/static/src/img/logo-shrm.svg" 
+                                     alt="SHRM" 
+                                     class="partner-logo img-fluid"/>
+                            </div>
+                            <div class="col-lg-2 col-md-3 col-4 text-center mb-3">
+                                <img src="/academy_portal/static/src/img/logo-acmp.svg" 
+                                     alt="ACMP" 
+                                     class="partner-logo img-fluid"/>
+                            </div>
+                            <div class="col-lg-2 col-md-3 col-4 text-center mb-3">
+                                <img src="/academy_portal/static/src/img/logo-icpm.svg" 
+                                     alt="ICPM" 
+                                     class="partner-logo img-fluid"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LATEST COURSES PREVIEW -->
+                <section class="academy-latest-courses py-5 bg-light">
+                    <div class="container">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold">Explore Our Programs</h2>
+                        </div>
+                        <div class="row">
+                            <!-- Dynamic Course Cards -->
+                            <t t-if="courses">
+                                <t t-foreach="courses" t-as="course">
+                                    <div class="col-lg-4 col-md-6 mb-4">
+                                        <div class="card academy-card h-100">
+                                            <t t-if="course.image_512">
+                                                <img t-att-src="image_data_uri(course.image_512)" 
+                                                     class="card-img-top" 
+                                                     t-att-alt="course.name"
+                                                     style="height: 200px; object-fit: cover;"/>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="bg-secondary card-img-top d-flex align-items-center justify-content-center text-white" style="height: 200px;">
+                                                    <i class="fa fa-graduation-cap fa-3x"></i>
+                                                </div>
+                                            </t>
+                                            <div class="card-body d-flex flex-column">
+                                                <h5 class="course-title" t-field="course.name">Course Name</h5>
+                                                <p class="text-muted small" t-if="course.short_description" t-field="course.short_description">Short description</p>
+                                                <t t-if="course.duration">
+                                                    <span class="badge bg-info text-dark mb-2">
+                                                        <i class="fa fa-clock-o"></i> <span t-field="course.duration"/>
+                                                    </span>
+                                                </t>
+                                                <t t-if="course.level">
+                                                    <span class="badge bg-secondary mb-2 ms-1">
+                                                        <span t-field="course.level"/>
+                                                    </span>
+                                                </t>
+                                                <div class="mt-auto pt-3">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <t t-if="course.price > 0">
+                                                            <span class="course-price text-primary">
+                                                                <t t-esc="'%.2f' % course.price"/> <t t-esc="course.currency_id.symbol"/>
+                                                            </span>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span class="course-price text-success">Free</span>
+                                                        </t>
+                                                        <a t-attf-href="/academy/course/#{course.id}" class="btn btn-sm btn-outline-primary">View Details</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <div class="col-12 text-center py-5">
+                                    <h4 class="text-muted">No courses available at the moment</h4>
+                                    <p>Check back soon for new programs!</p>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="text-center mt-4">
+                             <a href="/academy/courses" class="btn btn-outline-primary px-5 rounded-pill">View All Courses</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

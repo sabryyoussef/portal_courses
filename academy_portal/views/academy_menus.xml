@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Website Menu for Academy Portal -->
+    <record id="menu_academy_portal" model="website.menu">
+            <field name="name">Academy</field>
+            <field name="url">/academy</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">50</field>
+        </record>
+
+        <record id="menu_academy_courses" model="website.menu">
+            <field name="name">All Courses</field>
+            <field name="url">/academy/courses</field>
+            <field name="parent_id" ref="menu_academy_portal"/>
+        <field name="sequence" type="int">10</field>
+    </record>
+</odoo>
